@@ -1,0 +1,797 @@
+<!--
+  ใบบูชาเทียนสืบชะตา-สะเดาะเคราะห์ (เครื่องมือเทียบวัน เดือน ปีเมืองเหนือ และอายุ)
+  สำหรับ พระธาตุอุโมงค์ศิลาบรรพต (จำบอน) ตำบลบ้านปง อำเภอสูงเม่น จังหวัดแพร่
+  จัดทำโดย: ครอบครัว"คลี่ใบ"
+  © 2026 ครอบครัว"คลี่ใบ" All Rights Reserved.
+  สงวนลิขสิทธิ์ ห้ามคัดลอก ดัดแปลง หรือนำไปใช้เชิงพาณิชย์โดยไม่ได้รับอนุญาต
+-->
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>เทียบวัน เดือน ปีเมืองเหนือ และอายุ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Sarabun', 'Kanit', 'sans-serif'],
+                        kanit: ['Kanit', 'sans-serif'],
+                    },
+                    colors: {
+                        lanna: {
+                            cream: '#FCF8F0',
+                            gold: '#C59B27',
+                            goldLight: '#F3E5AB',
+                            brown: '#4A2C1D',
+                            brownDark: '#331D12',
+                            accent: '#8B4513',
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        body {
+            font-family: 'Sarabun', 'Kanit', sans-serif;
+            background-color: #F5EFE2;
+            color: #331D12;
+            -webkit-tap-highlight-color: transparent;
+            overflow-x: hidden;
+        }
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type="number"] {
+            -moz-appearance: textfield;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col overflow-x-hidden">
+
+    <!-- ส่วนหัวแอป (Header) -->
+    <header class="bg-lanna-brown text-white shadow border-b-4 border-lanna-gold">
+        <div class="max-w-md mx-auto px-4 py-3.5 text-center">
+            <h1 class="font-kanit text-xl font-bold text-lanna-goldLight leading-tight">
+                เทียบวัน เดือน ปีเมืองเหนือ และอายุ
+            </h1>
+            <p class="text-xs text-amber-100/95 mt-1 leading-relaxed">
+                พระธาตุอุโมงค์ศิลาบรรพต (จำบอน) ตำบลบ้านปง อำเภอสูงเม่น จังหวัดแพร่
+            </p>
+        </div>
+    </header>
+
+    <!-- เนื้อหาหลัก (Stacked Layout 1 คอลัมน์เต็มความกว้าง) -->
+    <main class="flex-1 w-full max-w-md mx-auto px-3 py-3 space-y-3">
+
+        <!-- ส่วนที่ 1: กรอกข้อมูลเกิด (Input Card) -->
+        <section class="bg-white rounded-xl shadow-sm border border-amber-200 overflow-hidden">
+            <div class="bg-gradient-to-r from-lanna-brown to-amber-900 px-3.5 py-2.5 flex items-center justify-between gap-2">
+                <h2 class="font-kanit text-white font-semibold text-sm flex items-center gap-1.5">
+                    <svg class="w-4 h-4 text-lanna-goldLight shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                    </svg>
+                    กรอกข้อมูลเกิด
+                </h2>
+                <button type="button" id="btnClearAll" class="px-2.5 py-1 rounded-md bg-white/15 hover:bg-white/25 text-amber-50 text-xs font-medium border border-white/25 transition flex items-center gap-1 shrink-0">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                    </svg>
+                    ล้างข้อมูล
+                </button>
+            </div>
+
+            <div class="p-3.5 space-y-3">
+                <!-- ปีอ้างอิงสำหรับเทียบอายุ -->
+                <div class="bg-lanna-cream p-2.5 rounded-lg border border-amber-200/80 space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                        <label for="baseYearSelect" class="text-xs font-bold text-lanna-brown">ปีอ้างอิงสำหรับเทียบอายุ:</label>
+                        <div class="flex flex-row gap-1.5 shrink-0">
+                            <button type="button" id="btnBaseCurrent" class="py-1.5 px-3 rounded-md text-xs font-bold border transition bg-lanna-brown text-white border-lanna-brown shadow-sm whitespace-nowrap">
+                                ปีนี้
+                            </button>
+                            <button type="button" id="btnBaseNext" class="py-1.5 px-3 rounded-md text-xs font-semibold border transition bg-white text-lanna-brown border-amber-300 hover:bg-amber-50 whitespace-nowrap">
+                                ปีหน้า
+                            </button>
+                        </div>
+                    </div>
+                    <select id="baseYearSelect" class="w-full px-3 py-2.5 rounded-lg border border-amber-300 bg-white focus:border-lanna-gold focus:outline-none text-sm font-semibold text-lanna-brownDark transition"></select>
+                </div>
+
+                <!-- วันเกิด (1 - 31) -->
+                <div>
+                    <label for="inputDay" class="block text-xs font-bold text-lanna-brown mb-1">วันเกิด (1 - 31)</label>
+                    <input type="number" id="inputDay" min="1" max="31" inputmode="numeric" placeholder="เช่น 15" class="w-full px-3 py-2.5 rounded-lg border border-amber-300 bg-lanna-cream/40 focus:bg-white focus:border-lanna-gold focus:outline-none text-base font-semibold text-lanna-brownDark transition">
+                </div>
+
+                <!-- เดือนเกิด (พิมพ์เลข 1-12 หรือเลือกชื่อเดือน) -->
+                <div>
+                    <label for="inputMonthNum" class="block text-xs font-bold text-lanna-brown mb-1">เดือนเกิด (พิมพ์เลข 1-12 หรือเลือกชื่อเดือน)</label>
+                    <div class="flex flex-row gap-2">
+                        <input type="number" id="inputMonthNum" min="1" max="12" inputmode="numeric" placeholder="1-12" class="w-20 shrink-0 px-2 py-2.5 rounded-lg border border-amber-300 bg-lanna-cream/40 focus:bg-white focus:border-lanna-gold focus:outline-none text-base font-bold text-center text-lanna-brownDark transition">
+                        <select id="inputMonth" class="flex-1 min-w-0 px-2.5 py-2.5 rounded-lg border border-amber-300 bg-lanna-cream/40 focus:bg-white focus:border-lanna-gold focus:outline-none text-base font-semibold text-lanna-brownDark transition">
+                            <option value="">-- เลือกเดือน --</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- ค้นหาปีนักษัตรด้วย (สลับ 2 แท็บในแถวเดียวกัน) -->
+                <div class="bg-amber-50/70 p-2.5 rounded-lg border border-amber-200/80 space-y-2.5">
+                    <div class="text-xs font-bold text-lanna-brown">ค้นหาปีนักษัตรด้วย:</div>
+                    <div class="flex flex-row gap-1.5 bg-white p-1 rounded-lg border border-amber-200">
+                        <button type="button" id="modeYearBtn" class="flex-1 py-2 px-2 rounded-md text-xs font-bold bg-lanna-gold text-white transition whitespace-nowrap">
+                            กรอก พ.ศ. เกิด
+                        </button>
+                        <button type="button" id="modeAgeBtn" class="flex-1 py-2 px-2 rounded-md text-xs font-semibold text-lanna-brown hover:bg-amber-50 transition whitespace-nowrap">
+                            กรอกอายุ (ปี)
+                        </button>
+                    </div>
+
+                    <div id="yearInputBox">
+                        <label for="inputYear" class="block text-xs font-semibold text-lanna-brown mb-1">ปี พ.ศ. เกิด (พิมพ์หรือเลือกจากรายการ)</label>
+                        <div class="flex flex-row gap-2">
+                            <input type="number" id="inputYear" min="2400" max="2650" inputmode="numeric" placeholder="เช่น 2535" class="w-24 shrink-0 px-2.5 py-2.5 rounded-lg border border-amber-300 bg-white focus:border-lanna-gold focus:outline-none text-base font-bold text-center text-lanna-brownDark transition">
+                            <select id="inputYearSelect" class="flex-1 min-w-0 px-2 py-2.5 rounded-lg border border-amber-300 bg-white focus:border-lanna-gold focus:outline-none text-sm font-semibold text-lanna-brownDark transition">
+                                <option value="">-- เลือกปี พ.ศ. --</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div id="ageInputBox" class="hidden">
+                        <label for="inputAge" class="block text-xs font-semibold text-lanna-brown mb-1">อายุ (0 - 130 ปี)</label>
+                        <input type="number" id="inputAge" min="0" max="130" inputmode="numeric" placeholder="เช่น 35" class="w-full px-3 py-2.5 rounded-lg border border-amber-300 bg-white focus:border-lanna-gold focus:outline-none text-base font-bold text-lanna-brownDark transition">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ส่วนที่ 2: ผลลัพธ์การเทียบ (Result Card) -->
+        <section class="bg-white rounded-xl shadow-sm border-2 border-lanna-gold/75 overflow-hidden">
+            <div class="bg-gradient-to-r from-amber-100 to-lanna-goldLight/60 px-3.5 py-2 border-b border-amber-200 flex items-center justify-between">
+                <h2 class="font-kanit text-lanna-brownDark font-bold text-sm flex items-center gap-1.5">
+                    <svg class="w-4 h-4 text-lanna-gold shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    ผลลัพธ์การเทียบ
+                </h2>
+                <span id="statusBadge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-200/80 text-lanna-brown">
+                    รอรับข้อมูล
+                </span>
+            </div>
+
+            <div class="p-3 space-y-2.5">
+                <!-- วันเกิด & อายุ -->
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div class="bg-lanna-cream rounded-lg p-2.5 border border-amber-200/90 text-center flex flex-col justify-center">
+                        <div class="text-[11px] font-semibold text-amber-900/80">วันเกิด</div>
+                        <div id="resDayOfWeek" class="font-kanit text-xl font-bold text-lanna-brownDark mt-0.5 leading-tight">-</div>
+                        <div id="wednesdayToggleBox" class="hidden mt-1.5 flex justify-center gap-1">
+                            <button type="button" id="btnWedDay" class="px-2 py-0.5 rounded text-[10px] font-bold bg-lanna-gold text-white transition">กลางวัน</button>
+                            <button type="button" id="btnWedNight" class="px-2 py-0.5 rounded text-[10px] font-semibold bg-white text-lanna-brown border border-amber-300 transition">กลางคืน</button>
+                        </div>
+                        <div id="resDayHint" class="text-[10px] text-amber-800/80 truncate mt-0.5">จากวัน/เดือน/ปีจริง</div>
+                    </div>
+                    <div class="bg-lanna-cream rounded-lg p-2.5 border border-amber-200/90 text-center flex flex-col justify-center">
+                        <div id="resAgeLabel" class="text-[11px] font-semibold text-amber-900/80">อายุ</div>
+                        <div id="resAge" class="font-kanit text-lg font-bold text-red-800 mt-0.5 leading-tight">-</div>
+                        <div id="resAgeHint" class="text-[10px] text-amber-700/90 mt-0.5 hidden">เพิ่มเดือนเกิดเพื่อคำนวณเดือน</div>
+                        <div id="resYearText" class="text-[10px] font-semibold text-amber-900/80 mt-0.5">พ.ศ. เกิด: -</div>
+                    </div>
+                </div>
+
+                <!-- เดือนเหนือ / เดือนใต้ -->
+                <div class="bg-lanna-cream rounded-lg px-3 py-2.5 border border-amber-200/90 flex items-center justify-between gap-2">
+                    <div>
+                        <div class="text-[11px] font-semibold text-amber-900/80">เดือนเหนือ</div>
+                        <div id="resNorthMonth" class="font-kanit text-xl font-bold text-lanna-brownDark leading-tight">-</div>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-[11px] font-semibold text-amber-900/80">เดือนใต้ / สากล</div>
+                        <div id="resSouthMonth" class="text-sm font-bold text-lanna-accent leading-tight">-</div>
+                    </div>
+                </div>
+
+                <!-- ปีอ่านเหนือ & ปีอ่านไทย + นำ -->
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div class="bg-gradient-to-br from-amber-50 to-orange-50/70 rounded-lg p-3 border border-amber-300 text-center">
+                        <div class="text-[11px] font-semibold text-lanna-brown">ปีอ่านเหนือ</div>
+                        <div id="resNorthYear" class="font-kanit text-3xl font-extrabold text-lanna-brown mt-0.5">-</div>
+                    </div>
+                    <div class="bg-gradient-to-br from-amber-50 to-orange-50/70 rounded-lg p-3 border border-amber-300 text-center">
+                        <div class="text-[11px] font-semibold text-lanna-brown">ปีอ่านไทย</div>
+                        <div id="resThaiYear" class="font-kanit text-2xl font-extrabold text-lanna-brown mt-0.5">-</div>
+                        <div id="resAnimal" class="text-xs font-semibold text-lanna-accent mt-0.5">นำ: -</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ส่วนที่ 3: ตารางอ้างอิง 2 แท็บ -->
+        <section class="bg-white rounded-xl shadow-sm border border-amber-200 overflow-hidden">
+            <div class="p-2.5 bg-lanna-cream border-b border-amber-200 flex flex-row gap-2">
+                <button type="button" id="tabBtnMonth" class="flex-1 py-2 px-2 rounded-lg text-xs font-bold border transition bg-lanna-brown text-white border-lanna-brown shadow-sm">
+                    ตารางเทียบเดือน/ปี
+                </button>
+                <button type="button" id="tabBtnAge" class="flex-1 py-2 px-2 rounded-lg text-xs font-bold border transition bg-white text-lanna-brown border-amber-300 hover:bg-amber-50">
+                    ตารางเปรียบเทียบอายุ
+                </button>
+            </div>
+
+            <!-- แท็บ 1: ตารางเทียบเดือน/ปี -->
+            <div id="panelMonthTable" class="p-2.5">
+                <p class="text-[11px] text-amber-900/80 mb-1.5">
+                    * แถวที่ตรงกับเดือนเกิดและปีนักษัตรที่กรอกจะไฮไลต์สีให้อัตโนมัติ
+                </p>
+                <div class="w-full overflow-x-auto rounded-lg border border-amber-200">
+                    <table class="w-full text-[11px] text-center border-collapse min-w-[300px]">
+                        <thead>
+                            <tr class="bg-amber-100 text-lanna-brownDark font-bold">
+                                <th class="py-1.5 px-1 border border-amber-200">เดือนเหนือ</th>
+                                <th class="py-1.5 px-1 border border-amber-200">เดือนสากล</th>
+                                <th class="py-1.5 px-1 border border-amber-200">เดือนใต้</th>
+                                <th class="py-1.5 px-1 border border-amber-200">ปีอ่านเหนือ</th>
+                                <th class="py-1.5 px-1 border border-amber-200">นำ</th>
+                                <th class="py-1.5 px-1 border border-amber-200">ปีอ่านไทย</th>
+                            </tr>
+                        </thead>
+                        <tbody id="monthRefTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- แท็บ 2: ตารางเปรียบเทียบอายุ -->
+            <div id="panelAgeTable" class="hidden p-2.5">
+                <div class="mb-1.5">
+                    <h3 id="ageTableTitle" class="text-xs font-bold text-lanna-brownDark">ตารางเปรียบเทียบอายุ</h3>
+                    <p id="ageTableSubtitle" class="text-[11px] text-amber-900/80">เลื่อนซ้าย-ขวาได้ แตะที่ปี พ.ศ. เพื่อส่งค่าขึ้นไปคำนวณทันที</p>
+                </div>
+                <div class="w-full overflow-x-auto rounded-lg border border-amber-200">
+                    <table class="w-full text-[10px] text-center border-collapse min-w-[540px]">
+                        <thead>
+                            <tr id="ageTableHeader" class="bg-amber-100 text-lanna-brownDark font-bold"></tr>
+                        </thead>
+                        <tbody id="ageTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ส่วนท้ายแอป (Footer — รวม PDPA และลิขสิทธิ์) -->
+    <footer class="mt-auto bg-amber-100/70 border-t border-amber-200 py-3.5 px-4 text-center text-[11px] text-lanna-brown/90 space-y-1.5">
+        <div class="max-w-md mx-auto space-y-1.5 leading-relaxed">
+            <p class="bg-white/70 rounded-lg p-2 border border-amber-200/80 text-amber-950">
+                <strong class="font-semibold">ความเป็นส่วนตัว (PDPA):</strong> แอปนี้ประมวลผลเฉพาะในเครื่องของท่านเท่านั้น <strong>ไม่มีการบันทึก เก็บข้อมูล หรือส่งข้อมูลใดๆ ออกจากอุปกรณ์</strong> เมื่อปิดหน้าเว็บข้อมูลจะหายไปทันที
+            </p>
+            <p class="font-medium text-lanna-brownDark">
+                จัดทำโดย <strong>ครอบครัว"คลี่ใบ"</strong> เพื่อถวาย <strong>พระธาตุอุโมงค์ศิลาบรรพต (จำบอน) ต.บ้านปง อ.สูงเม่น จ.แพร่</strong>
+            </p>
+            <p class="text-[10px] text-amber-900/80">
+                © 2026 ครอบครัว"คลี่ใบ" สงวนลิขสิทธิ์ ห้ามคัดลอก ดัดแปลง หรือนำไปใช้เชิงพาณิชย์โดยไม่ได้รับอนุญาต
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            'use strict';
+
+            // ตารางเทียบเดือนเหนือ-สากล-เดือนใต้ (เรียงจากตุลาคม/เกี๋ยง ถึง กันยายน/สิบสอง ตามต้นฉบับ)
+            const MONTH_TABLE = [
+                { north: 'เกี๋ยง (อ้าย)', gregorian: 'ตุลาคม', monthNum: 10, south: '11' },
+                { north: 'ยี่', gregorian: 'พฤศจิกายน', monthNum: 11, south: '12' },
+                { north: 'สาม', gregorian: 'ธันวาคม', monthNum: 12, south: '1' },
+                { north: 'สี่', gregorian: 'มกราคม', monthNum: 1, south: '2' },
+                { north: 'ห้า', gregorian: 'กุมภาพันธ์', monthNum: 2, south: '3' },
+                { north: 'หก', gregorian: 'มีนาคม', monthNum: 3, south: '4' },
+                { north: 'เจ็ด', gregorian: 'เมษายน', monthNum: 4, south: '5' },
+                { north: 'แปด', gregorian: 'พฤษภาคม', monthNum: 5, south: '6' },
+                { north: 'เก้า', gregorian: 'มิถุนายน', monthNum: 6, south: '7' },
+                { north: 'สิบ', gregorian: 'กรกฎาคม', monthNum: 7, south: '8' },
+                { north: 'สิบเอ็ด', gregorian: 'สิงหาคม', monthNum: 8, south: '9' },
+                { north: 'สิบสอง', gregorian: 'กันยายน', monthNum: 9, south: '10' }
+            ];
+
+            // ตารางปีนักษัตร (ชวด = 0 ... กุล = 11)
+            const ZODIAC_TABLE = [
+                { thai: 'ชวด', north: 'ใจ๋', animal: 'หนู' },
+                { thai: 'ฉลู', north: 'เป้า', animal: 'วัว' },
+                { thai: 'ขาล', north: 'ยี', animal: 'เสือ' },
+                { thai: 'เถาะ', north: 'เม้า', animal: 'กระต่าย' },
+                { thai: 'มะโรง', north: 'สี', animal: 'งูใหญ่, นาค' },
+                { thai: 'มะเส็ง', north: 'ไส้', animal: 'งูเล็ก' },
+                { thai: 'มะเมีย', north: 'สง้า', animal: 'ม้า' },
+                { thai: 'มะแม', north: 'เม็ด', animal: 'แพะ' },
+                { thai: 'วอก', north: 'สัน', animal: 'ลิง' },
+                { thai: 'ระกา', north: 'เล้า', animal: 'ไก่' },
+                { thai: 'จอ', north: 'เส็ด', animal: 'หมา' },
+                { thai: 'กุล', north: 'ไก๊', animal: 'หมู, ช้าง' }
+            ];
+
+            const MONTHS_ORDERED = [
+                'มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน',
+                'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม',
+                'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'
+            ];
+
+            const THAI_DAYS = ['อาทิตย์', 'จันทร์', 'อังคาร', 'พุธ', 'พฤหัสบดี', 'ศุกร์', 'เสาร์'];
+
+            // ดึงปีปัจจุบันจากเครื่องผู้ใช้
+            const TODAY = new Date();
+            const CURRENT_BE_YEAR = TODAY.getFullYear() + 543;
+            const REF_MIN_YEAR = 2450;
+            const REF_MAX_YEAR = 2650;
+
+            let baseYear = CURRENT_BE_YEAR;
+            let currentInputMode = 'year';
+            let wedPeriod = 'กลางวัน';
+
+            // สูตรคำนวณดัชนีปีนักษัตร (0=ชวด/ใจ๋ ... 6=มะเมีย/สง้า ... 11=กุล/ไก๊)
+            function getZodiacIndex(beYear) {
+                return (((beYear + 5) % 12) + 12) % 12;
+            }
+
+            // อ้างอิง DOM Elements
+            const el = {
+                baseYearSelect: document.getElementById('baseYearSelect'),
+                btnBaseCurrent: document.getElementById('btnBaseCurrent'),
+                btnBaseNext: document.getElementById('btnBaseNext'),
+                btnClearAll: document.getElementById('btnClearAll'),
+                inputDay: document.getElementById('inputDay'),
+                inputMonthNum: document.getElementById('inputMonthNum'),
+                inputMonth: document.getElementById('inputMonth'),
+                modeYearBtn: document.getElementById('modeYearBtn'),
+                modeAgeBtn: document.getElementById('modeAgeBtn'),
+                yearInputBox: document.getElementById('yearInputBox'),
+                ageInputBox: document.getElementById('ageInputBox'),
+                inputYear: document.getElementById('inputYear'),
+                inputYearSelect: document.getElementById('inputYearSelect'),
+                inputAge: document.getElementById('inputAge'),
+                statusBadge: document.getElementById('statusBadge'),
+                resDayOfWeek: document.getElementById('resDayOfWeek'),
+                wednesdayToggleBox: document.getElementById('wednesdayToggleBox'),
+                btnWedDay: document.getElementById('btnWedDay'),
+                btnWedNight: document.getElementById('btnWedNight'),
+                resDayHint: document.getElementById('resDayHint'),
+                resAgeLabel: document.getElementById('resAgeLabel'),
+                resAge: document.getElementById('resAge'),
+                resAgeHint: document.getElementById('resAgeHint'),
+                resYearText: document.getElementById('resYearText'),
+                resNorthMonth: document.getElementById('resNorthMonth'),
+                resSouthMonth: document.getElementById('resSouthMonth'),
+                resNorthYear: document.getElementById('resNorthYear'),
+                resThaiYear: document.getElementById('resThaiYear'),
+                resAnimal: document.getElementById('resAnimal'),
+                tabBtnMonth: document.getElementById('tabBtnMonth'),
+                tabBtnAge: document.getElementById('tabBtnAge'),
+                panelMonthTable: document.getElementById('panelMonthTable'),
+                panelAgeTable: document.getElementById('panelAgeTable'),
+                monthRefTableBody: document.getElementById('monthRefTableBody'),
+                ageTableTitle: document.getElementById('ageTableTitle'),
+                ageTableSubtitle: document.getElementById('ageTableSubtitle'),
+                ageTableHeader: document.getElementById('ageTableHeader'),
+                ageTableBody: document.getElementById('ageTableBody')
+            };
+
+            function populateDropdowns() {
+                // 1. เดือนเกิด (1-12)
+                const monthFrag = document.createDocumentFragment();
+                for (let i = 0; i < MONTHS_ORDERED.length; i++) {
+                    const opt = document.createElement('option');
+                    opt.value = String(i + 1);
+                    opt.textContent = (i + 1) + '. ' + MONTHS_ORDERED[i];
+                    monthFrag.appendChild(opt);
+                }
+                el.inputMonth.appendChild(monthFrag);
+
+                // 2. ปีอ้างอิง (2450 - 2650)
+                const baseFrag = document.createDocumentFragment();
+                for (let y = REF_MIN_YEAR; y <= REF_MAX_YEAR; y++) {
+                    const z = ZODIAC_TABLE[getZodiacIndex(y)];
+                    const opt = document.createElement('option');
+                    opt.value = String(y);
+                    opt.textContent = 'พ.ศ. ' + y + ' (' + z.thai + ' / ' + z.north + ')';
+                    baseFrag.appendChild(opt);
+                }
+                el.baseYearSelect.appendChild(baseFrag);
+
+                // 3. ปี พ.ศ. เกิด (ปีปัจจุบัน ลงไปถึง 2450)
+                populateBirthYearSelect(CURRENT_BE_YEAR);
+            }
+
+            function populateBirthYearSelect(maxYear) {
+                const prevVal = el.inputYearSelect.value;
+                const upper = Math.max(maxYear, CURRENT_BE_YEAR);
+                el.inputYearSelect.innerHTML = '<option value="">-- เลือกปี พ.ศ. --</option>';
+                const birthFrag = document.createDocumentFragment();
+                for (let y = upper; y >= REF_MIN_YEAR; y--) {
+                    const z = ZODIAC_TABLE[getZodiacIndex(y)];
+                    const opt = document.createElement('option');
+                    opt.value = String(y);
+                    opt.textContent = y + ' (' + z.thai + ' / ' + z.north + ')';
+                    birthFrag.appendChild(opt);
+                }
+                el.inputYearSelect.appendChild(birthFrag);
+                if (prevVal) {
+                    el.inputYearSelect.value = prevVal;
+                }
+            }
+
+            function setBaseYear(year) {
+                if (isNaN(year) || year < REF_MIN_YEAR || year > REF_MAX_YEAR) return;
+                baseYear = year;
+                el.baseYearSelect.value = String(year);
+
+                const activeCls = 'py-1.5 px-3 rounded-md text-xs font-bold border transition bg-lanna-brown text-white border-lanna-brown shadow-sm whitespace-nowrap';
+                const inactiveCls = 'py-1.5 px-3 rounded-md text-xs font-semibold border transition bg-white text-lanna-brown border-amber-300 hover:bg-amber-50 whitespace-nowrap';
+
+                el.btnBaseCurrent.className = year === CURRENT_BE_YEAR ? activeCls : inactiveCls;
+                el.btnBaseNext.className = year === CURRENT_BE_YEAR + 1 ? activeCls : inactiveCls;
+
+                const zBase = ZODIAC_TABLE[getZodiacIndex(baseYear)];
+                el.resAgeLabel.textContent = 'อายุ (เทียบ ' + baseYear + ')';
+                el.tabBtnAge.textContent = 'เทียบอายุ (' + baseYear + ')';
+                el.ageTableTitle.textContent = 'ตารางเปรียบเทียบอายุ พ.ศ. ' + baseYear + ' (' + zBase.thai + ' / ' + zBase.north + ')';
+
+                calculateAll(currentInputMode === 'age' ? 'age' : 'year');
+            }
+
+            function setInputMode(mode) {
+                currentInputMode = mode;
+                const activeCls = 'flex-1 py-2 px-2 rounded-md text-xs font-bold bg-lanna-gold text-white transition whitespace-nowrap';
+                const inactiveCls = 'flex-1 py-2 px-2 rounded-md text-xs font-semibold text-lanna-brown hover:bg-amber-50 transition whitespace-nowrap';
+
+                if (mode === 'year') {
+                    el.modeYearBtn.className = activeCls;
+                    el.modeAgeBtn.className = inactiveCls;
+                    el.yearInputBox.classList.remove('hidden');
+                    el.ageInputBox.classList.add('hidden');
+                } else {
+                    el.modeAgeBtn.className = activeCls;
+                    el.modeYearBtn.className = inactiveCls;
+                    el.ageInputBox.classList.remove('hidden');
+                    el.yearInputBox.classList.add('hidden');
+                }
+            }
+
+            function setWedPeriod(period) {
+                wedPeriod = period;
+                const activeCls = 'px-2 py-0.5 rounded text-[10px] font-bold bg-lanna-gold text-white transition';
+                const inactiveCls = 'px-2 py-0.5 rounded text-[10px] font-semibold bg-white text-lanna-brown border border-amber-300 transition';
+
+                el.btnWedDay.className = period === 'กลางวัน' ? activeCls : inactiveCls;
+                el.btnWedNight.className = period === 'กลางคืน' ? activeCls : inactiveCls;
+                el.resDayOfWeek.textContent = 'พุธ' + period;
+            }
+
+            function syncMonthFromNumber() {
+                const val = parseInt(el.inputMonthNum.value, 10);
+                if (!isNaN(val) && val >= 1 && val <= 12) {
+                    el.inputMonth.value = String(val);
+                } else {
+                    el.inputMonth.value = '';
+                }
+                calculateAll('date');
+            }
+
+            function syncMonthFromSelect() {
+                el.inputMonthNum.value = el.inputMonth.value ? el.inputMonth.value : '';
+                calculateAll('date');
+            }
+
+            function syncYearFromNumber() {
+                const val = parseInt(el.inputYear.value, 10);
+                if (!isNaN(val) && val >= REF_MIN_YEAR && val <= Math.max(baseYear, CURRENT_BE_YEAR)) {
+                    el.inputYearSelect.value = String(val);
+                } else {
+                    el.inputYearSelect.value = '';
+                }
+                calculateAll('year');
+            }
+
+            function syncYearFromSelect() {
+                el.inputYear.value = el.inputYearSelect.value ? el.inputYearSelect.value : '';
+                calculateAll('year');
+            }
+
+            function calculateAll(source) {
+                const dayVal = parseInt(el.inputDay.value, 10);
+                const monthVal = parseInt(el.inputMonth.value, 10);
+                let beYear = parseInt(el.inputYear.value, 10);
+                const ageInputVal = parseInt(el.inputAge.value, 10);
+
+                // ซิงก์ พ.ศ. <-> อายุ
+                if (source === 'year') {
+                    if (!isNaN(beYear) && beYear >= 2400 && beYear <= 2650) {
+                        const computedAge = baseYear - beYear;
+                        el.inputAge.value = computedAge >= 0 ? String(computedAge) : '';
+                    } else {
+                        el.inputAge.value = '';
+                    }
+                } else if (source === 'age') {
+                    if (!isNaN(ageInputVal) && ageInputVal >= 0 && ageInputVal <= 130) {
+                        beYear = baseYear - ageInputVal;
+                        el.inputYear.value = String(beYear);
+                        el.inputYearSelect.value = (beYear >= REF_MIN_YEAR && beYear <= Math.max(baseYear, CURRENT_BE_YEAR)) ? String(beYear) : '';
+                    } else {
+                        beYear = NaN;
+                        el.inputYear.value = '';
+                        el.inputYearSelect.value = '';
+                    }
+                }
+
+                // 1. คำนวณเดือนเหนือ / เดือนใต้
+                let matchedMonthNum = null;
+                if (!isNaN(monthVal) && monthVal >= 1 && monthVal <= 12) {
+                    matchedMonthNum = monthVal;
+                    const mData = MONTH_TABLE.find(function (item) {
+                        return item.monthNum === monthVal;
+                    });
+                    if (mData) {
+                        el.resNorthMonth.textContent = mData.north;
+                        el.resSouthMonth.textContent = 'เดือน ' + mData.south + ' (' + mData.gregorian + ')';
+                    }
+                } else {
+                    el.resNorthMonth.textContent = '-';
+                    el.resSouthMonth.textContent = '-';
+                }
+
+                // 2. คำนวณปีอ่านเหนือ / ปีอ่านไทย / นำ / อายุ (X ปี, Y เดือน)
+                let matchedZodiacIdx = null;
+                if (!isNaN(beYear) && beYear >= 2400 && beYear <= 2650) {
+                    matchedZodiacIdx = getZodiacIndex(beYear);
+                    const zData = ZODIAC_TABLE[matchedZodiacIdx];
+                    el.resNorthYear.textContent = zData.north;
+                    el.resThaiYear.textContent = zData.thai;
+                    el.resAnimal.textContent = 'นำ: ' + zData.animal;
+                    el.resYearText.textContent = 'พ.ศ. เกิด: ' + beYear;
+
+                    if (!isNaN(monthVal) && monthVal >= 1 && monthVal <= 12) {
+                        const refMonth = TODAY.getMonth() + 1;
+                        const refDay = TODAY.getDate();
+
+                        let totalMonths = (baseYear - beYear) * 12 + (refMonth - monthVal);
+                        if (!isNaN(dayVal) && dayVal >= 1 && dayVal <= 31 && refDay < dayVal) {
+                            totalMonths -= 1;
+                        }
+
+                        if (totalMonths >= 0) {
+                            const calcYears = Math.floor(totalMonths / 12);
+                            const calcMonths = totalMonths % 12;
+                            el.resAge.textContent = calcMonths > 0
+                                ? calcYears + ' ปี, ' + calcMonths + ' เดือน'
+                                : calcYears + ' ปี';
+                        } else {
+                            el.resAge.textContent = '-';
+                        }
+                        el.resAgeHint.classList.add('hidden');
+                    } else {
+                        const displayAge = baseYear - beYear;
+                        el.resAge.textContent = displayAge >= 0 ? displayAge + ' ปี' : '-';
+                        el.resAgeHint.classList.remove('hidden');
+                    }
+                } else {
+                    el.resNorthYear.textContent = '-';
+                    el.resThaiYear.textContent = '-';
+                    el.resAnimal.textContent = 'นำ: -';
+                    el.resAge.textContent = '-';
+                    el.resAgeHint.classList.add('hidden');
+                    el.resYearText.textContent = 'พ.ศ. เกิด: -';
+                }
+
+                // 3. คำนวณวันเกิดในสัปดาห์ (ค.ศ. = พ.ศ. - 543)
+                if (!isNaN(dayVal) && !isNaN(monthVal) && !isNaN(beYear) && beYear >= 2400 && beYear <= 2650) {
+                    const ceYear = beYear - 543;
+                    const dObj = new Date(ceYear, monthVal - 1, dayVal);
+                    if (
+                        dObj.getFullYear() === ceYear &&
+                        dObj.getMonth() === monthVal - 1 &&
+                        dObj.getDate() === dayVal
+                    ) {
+                        const dayIdx = dObj.getDay();
+                        if (dayIdx === 3) {
+                            el.resDayOfWeek.textContent = 'พุธ' + wedPeriod;
+                            el.wednesdayToggleBox.classList.remove('hidden');
+                        } else {
+                            el.resDayOfWeek.textContent = THAI_DAYS[dayIdx];
+                            el.wednesdayToggleBox.classList.add('hidden');
+                        }
+                        el.resDayHint.textContent = dayVal + ' ' + MONTHS_ORDERED[monthVal - 1] + ' ' + beYear;
+                    } else {
+                        el.resDayOfWeek.textContent = 'ไม่ถูกต้อง';
+                        el.resDayHint.textContent = 'ตรวจสอบวันในเดือน';
+                        el.wednesdayToggleBox.classList.add('hidden');
+                    }
+                } else {
+                    el.resDayOfWeek.textContent = '-';
+                    el.resDayHint.textContent = 'จากวัน/เดือน/ปีจริง';
+                    el.wednesdayToggleBox.classList.add('hidden');
+                }
+
+                // 4. อัปเดตป้ายสถานะ
+                const hasAny = matchedMonthNum !== null || matchedZodiacIdx !== null;
+                if (hasAny) {
+                    el.statusBadge.textContent = 'คำนวณแล้ว';
+                    el.statusBadge.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-green-100 text-green-800';
+                } else {
+                    el.statusBadge.textContent = 'รอรับข้อมูล';
+                    el.statusBadge.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-200/80 text-lanna-brown';
+                }
+
+                renderMonthRefTable(matchedMonthNum, matchedZodiacIdx);
+                renderAgeTable(isNaN(beYear) ? null : beYear);
+            }
+
+            function renderMonthRefTable(activeMonthNum, activeZodiacIdx) {
+                let html = '';
+                for (let i = 0; i < 12; i++) {
+                    const m = MONTH_TABLE[i];
+                    const z = ZODIAC_TABLE[i];
+                    const isMonthHit = activeMonthNum !== null && activeMonthNum !== undefined && m.monthNum === activeMonthNum;
+                    const isZodiacHit = activeZodiacIdx !== null && activeZodiacIdx !== undefined && i === activeZodiacIdx;
+                    const rowBg = i % 2 === 0 ? 'bg-white' : 'bg-lanna-cream/50';
+
+                    html += '<tr class="' + rowBg + '">' +
+                        '<td class="py-1.5 px-1 border border-amber-200 font-semibold ' + (isMonthHit ? 'bg-yellow-200 text-lanna-brownDark' : '') + '">' + m.north + '</td>' +
+                        '<td class="py-1.5 px-1 border border-amber-200 ' + (isMonthHit ? 'bg-yellow-200 font-semibold' : '') + '">' + m.gregorian + '</td>' +
+                        '<td class="py-1.5 px-1 border border-amber-200 ' + (isMonthHit ? 'bg-yellow-200 font-semibold' : '') + '">' + m.south + '</td>' +
+                        '<td class="py-1.5 px-1 border border-amber-200 font-bold text-lanna-brown ' + (isZodiacHit ? 'bg-amber-300 text-red-900' : '') + '">' + z.north + '</td>' +
+                        '<td class="py-1.5 px-1 border border-amber-200 ' + (isZodiacHit ? 'bg-amber-300 font-semibold' : '') + '">' + z.animal + '</td>' +
+                        '<td class="py-1.5 px-1 border border-amber-200 font-bold text-lanna-brown ' + (isZodiacHit ? 'bg-amber-300 text-red-900' : '') + '">' + z.thai + '</td>' +
+                    '</tr>';
+                }
+                el.monthRefTableBody.innerHTML = html;
+            }
+
+            function renderAgeTable(selectedBeYear) {
+                const baseZodiacIdx = getZodiacIndex(baseYear);
+                const cycleRatYear = baseYear - baseZodiacIdx;
+                const startYears = [];
+                for (let r = 0; r < 9; r++) {
+                    startYears.push(cycleRatYear - (r * 12));
+                }
+
+                const minTableYear = startYears[startYears.length - 1];
+                const maxTableYear = startYears[0] + 11;
+                el.ageTableSubtitle.textContent = 'เลื่อนซ้าย-ขวาได้ แตะที่ปี พ.ศ. (' + minTableYear + ' - ' + maxTableYear + ') เพื่อส่งค่าขึ้นไปคำนวณทันที';
+
+                let headerHtml = '';
+                for (let i = 0; i < 12; i++) {
+                    const z = ZODIAC_TABLE[i];
+                    const isBaseCol = i === baseZodiacIdx;
+                    headerHtml += '<th class="py-1.5 px-1 border border-amber-300 whitespace-nowrap ' + (isBaseCol ? 'bg-red-100 text-red-900' : '') + '">' +
+                        '<div class="font-bold">' + z.thai + '</div>' +
+                        '<div class="text-[9px] font-normal text-amber-900">' + z.north + '</div>' +
+                    '</th>';
+                }
+                el.ageTableHeader.innerHTML = headerHtml;
+
+                let bodyHtml = '';
+                for (let r = 0; r < startYears.length; r++) {
+                    const rowStart = startYears[r];
+                    bodyHtml += '<tr>';
+                    for (let i = 0; i < 12; i++) {
+                        const y = rowStart + i;
+                        const ageVal = baseYear - y;
+                        const ageText = ageVal >= 0 ? String(ageVal) : '-';
+                        const isSelected = selectedBeYear === y;
+                        const isBaseCol = i === baseZodiacIdx;
+                        const cellBg = isSelected
+                            ? 'bg-amber-300 ring-1 ring-inset ring-lanna-brown font-bold'
+                            : (isBaseCol ? 'bg-red-50/70' : 'bg-white');
+
+                        bodyHtml += '<td data-year="' + y + '" class="age-cell py-1 px-0.5 border border-amber-200 cursor-pointer active:bg-amber-300 hover:bg-amber-200/80 ' + cellBg + '">' +
+                            '<div class="font-semibold text-gray-900">' + y + '</div>' +
+                            '<div class="text-[9px] font-bold text-red-700">' + ageText + '</div>' +
+                        '</td>';
+                    }
+                    bodyHtml += '</tr>';
+                }
+                el.ageTableBody.innerHTML = bodyHtml;
+            }
+
+            function selectTableTab(tab) {
+                const activeCls = 'flex-1 py-2 px-2 rounded-lg text-xs font-bold border transition bg-lanna-brown text-white border-lanna-brown shadow-sm';
+                const inactiveCls = 'flex-1 py-2 px-2 rounded-lg text-xs font-bold border transition bg-white text-lanna-brown border-amber-300 hover:bg-amber-50';
+
+                if (tab === 'month') {
+                    el.panelMonthTable.classList.remove('hidden');
+                    el.panelAgeTable.classList.add('hidden');
+                    el.tabBtnMonth.className = activeCls;
+                    el.tabBtnAge.className = inactiveCls;
+                } else {
+                    el.panelAgeTable.classList.remove('hidden');
+                    el.panelMonthTable.classList.add('hidden');
+                    el.tabBtnAge.className = activeCls;
+                    el.tabBtnMonth.className = inactiveCls;
+                }
+            }
+
+            function clearAll() {
+                el.inputDay.value = '';
+                el.inputMonthNum.value = '';
+                el.inputMonth.value = '';
+                el.inputYear.value = '';
+                el.inputYearSelect.value = '';
+                el.inputAge.value = '';
+                calculateAll('year');
+                el.inputDay.focus();
+            }
+
+            function bindEvents() {
+                el.baseYearSelect.addEventListener('change', function () {
+                    setBaseYear(parseInt(this.value, 10));
+                });
+                el.btnBaseCurrent.addEventListener('click', function () {
+                    setBaseYear(CURRENT_BE_YEAR);
+                });
+                el.btnBaseNext.addEventListener('click', function () {
+                    setBaseYear(CURRENT_BE_YEAR + 1);
+                });
+                el.btnClearAll.addEventListener('click', clearAll);
+
+                el.inputDay.addEventListener('input', function () {
+                    calculateAll('date');
+                });
+                el.inputMonthNum.addEventListener('input', syncMonthFromNumber);
+                el.inputMonth.addEventListener('change', syncMonthFromSelect);
+
+                el.modeYearBtn.addEventListener('click', function () {
+                    setInputMode('year');
+                });
+                el.modeAgeBtn.addEventListener('click', function () {
+                    setInputMode('age');
+                });
+
+                el.inputYear.addEventListener('input', syncYearFromNumber);
+                el.inputYearSelect.addEventListener('change', syncYearFromSelect);
+                el.inputAge.addEventListener('input', function () {
+                    calculateAll('age');
+                });
+
+                el.btnWedDay.addEventListener('click', function () {
+                    setWedPeriod('กลางวัน');
+                });
+                el.btnWedNight.addEventListener('click', function () {
+                    setWedPeriod('กลางคืน');
+                });
+
+                el.tabBtnMonth.addEventListener('click', function () {
+                    selectTableTab('month');
+                });
+                el.tabBtnAge.addEventListener('click', function () {
+                    selectTableTab('age');
+                });
+
+                // แตะเลือกปีจากตารางเปรียบเทียบอายุเพื่อส่งค่าขึ้นไปคำนวณด้านบน
+                el.ageTableBody.addEventListener('click', function (e) {
+                    const cell = e.target.closest('td[data-year]');
+                    if (!cell) return;
+                    const pickedYear = parseInt(cell.getAttribute('data-year'), 10);
+                    if (isNaN(pickedYear)) return;
+                    el.inputYear.value = String(pickedYear);
+                    el.inputYearSelect.value = (pickedYear >= REF_MIN_YEAR && pickedYear <= Math.max(baseYear, CURRENT_BE_YEAR)) ? String(pickedYear) : '';
+                    setInputMode('year');
+                    calculateAll('year');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            }
+
+            document.addEventListener('DOMContentLoaded', function () {
+                populateDropdowns();
+                bindEvents();
+                setBaseYear(CURRENT_BE_YEAR);
+            });
+        })();
+    </script>
+</body>
+</html>
